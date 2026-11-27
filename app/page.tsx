@@ -1,69 +1,46 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { MODELS, isLive } from "@/lib/models";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="wrap">
+      <header className="hero">
+        <div className="hero-emoji" aria-hidden>
+          🤖
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <h1>Final Project</h1>
+        <p>
+          Pick a model, type in some clues, and see what the computer guesses!
+        </p>
+      </header>
+
+      <section className="grid" aria-label="Models">
+        {MODELS.map((m) =>
+          isLive(m) ? (
+            <Link key={m.id} href={`/models/${m.id}`} className={`card model-card ${m.color}`}>
+              <span className="model-emoji" aria-hidden>
+                {m.emoji}
+              </span>
+              <h2>{m.title}</h2>
+              <p>{m.blurb}</p>
+              <span className="pill">Let&apos;s play! →</span>
+            </Link>
+          ) : (
+            <div key={m.id} className={`card model-card soon ${m.color}`} aria-disabled="true">
+              <span className="model-emoji" aria-hidden>
+                {m.emoji}
+              </span>
+              <h2>{m.title}</h2>
+              <p>{m.blurb}</p>
+              <span className="pill muted-pill">Coming soon</span>
+            </div>
+          ),
+        )}
+      </section>
+
+      <footer className="footer">
+        Made by kids · Models run on Hugging Face Spaces
+      </footer>
+    </main>
   );
 }
